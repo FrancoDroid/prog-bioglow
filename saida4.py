@@ -7,24 +7,27 @@ import setup as s
 
 async def main():
     try:
-        
-        await s.move.straight(650,Stop.BRAKE)
-        await s.motor_F.run_angle(500,140,Stop.HOLD)
-        await s.move.straight(250,Stop.BRAKE)
-        await s.move.turn(-52,Stop.BRAKE)
-        await s.movesec(1000,1000)
-        await s.motor_C.run_angle(-1000,600,Stop.HOLD)
+    
+        s.move.settings(straight_speed=800,straight_acceleration=400)
+        await s.move.straight(290,Stop.BRAKE)
+        await s.move.turn(45,Stop.BRAKE)
+        await s.move.straight(490,Stop.BRAKE)
+        await s.motor_F.run_angle(800,375,Stop.BRAKE)
+        await s.movesec(600,1000)
+        s.motor_D.run_angle(600,600,Stop.HOLD,False)
+        await s.motor_C.run_time(-800,1200,Stop.HOLD)
         await wait(250)
-        await s.motor_C.run_angle(1000,500,Stop.HOLD)
+        await s.motor_C.run_time(800,1000,Stop.HOLD)
         await wait(250)
-        await s.move.straight(-40,Stop.BRAKE)
-        await s.move.turn(-95,Stop.BRAKE)
-        await multitask(abaixa(),anda())
-        await s.motor_D.run_angle(-1000,600,Stop.HOLD)
-        await s.motor_E.run_angle(500,100,Stop.HOLD)
+        await s.move.straight(-95,Stop.BRAKE)
+        await s.move.turn(-90,Stop.BRAKE)
+        await s.move.straight(-260,Stop.BRAKE)
+        await s.motor_D.run_angle(-800,450,Stop.HOLD)
+        s.motor_F.run_angle(-800,1200,Stop.BRAKE)
+        await s.motor_E.run_angle(-600,900,Stop.BRAKE)
 
         
-
+        
 
         
 
@@ -42,8 +45,4 @@ async def main():
         s.motor_E.stop()
         s.motor_F.stop()
 
-async def abaixa():
-    await s.motor_C.run_angle(1000,600,Stop.HOLD)
-async def anda():
-    await s.move.straight(-350,Stop.BRAKE)
 

@@ -70,6 +70,8 @@ async def menu_principal():
                 saida_para_executar = saida6.main()
             elif programselect == 7:
                 saida_para_executar = saida7.main()
+            elif programselect == 8
+                saida_para_executar = sai
 
             if saida_para_executar:
                 # Executa as duas tarefas e a primeira que acabar cancela também a outra
