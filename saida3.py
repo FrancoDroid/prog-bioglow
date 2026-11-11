@@ -7,24 +7,24 @@ import setup as s
 
 async def main():
     try:
-        
-        s.move.settings(straight_speed=600,straight_acceleration=600)
-        await s.move.straight(215,Stop.BRAKE,)
-        await s.move.turn(-45,Stop.BRAKE)
-        await s.move.straight(380,Stop.BRAKE)
-        await s.motor_E.run_angle(500,300,Stop.HOLD)
-        await s.motor_F.run_angle(500,300,Stop.HOLD)
-        await s.movesec(400,1300)
+        s.andar(-140,v_max=500, v_min=300, acel=500, desacel=500, kp=2.9, kd=6)
+        await wait(20)
+        s.girar_pivo(s.motor_F,-20,v_max=900, acel=400, desacel=500, kp=5, kd=2.5)
+        await wait(20)
+        s.andar(-580,v_max=900, v_min=300, acel=800, desacel=700, kp=2.7, kd=6)
+        await wait(20)
+    
+        s.girar_pivo(s.motor_E,-17,v_max=900, acel=400, desacel=500, kp=5, kd=2.5)
+        await wait(50)
+        s.andar(-70,v_max=700, v_min=300, acel=500, desacel=1000, kp=2.7, kd=6)
+        await s.movesec(-200,2000)
         await multitask(arvorizinha(),arvorizao())
         await wait(50)
-        await s.motor_C.run_angle(1000,250,Stop.HOLD)
-        await wait(50)
-        await s.motor_C.run_angle(-1000,300,Stop.HOLD)
-        await wait(50)
-        await s.motor_C.run_angle(1000,250,Stop.HOLD)
-        await s.move.straight(270,Stop.BRAKE)
 
-      
+        s.andar(260,v_max=900, v_min=300, acel=500, desacel=500, kp=3, kd=6)
+        s.girar_pivo(s.motor_E,25,v_max=900, acel=1000, desacel=700, kp=5, kd=3)
+        s.andar(535,v_max=900, v_min=600, acel=1000, desacel=700, kp=3, kd=6)
+    
     except GeneratorExit:
         pass
     finally:
@@ -35,7 +35,8 @@ async def main():
         s.motor_D.stop()
 
 async def arvorizinha():
-    await s.motor_D.run_angle(-1000,350,Stop.BRAKE)
+    await s.motor_C.run_angle(1000,700,Stop.HOLD)
+    await s.motor_C.run_angle(-1000,700,Stop.HOLD)
 
 async def arvorizao():
-    await s.motor_C.run_angle(-1000,1750,Stop.HOLD)
+    await s.motor_D.run_angle(-1000,4500,Stop.HOLD)

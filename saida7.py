@@ -1,38 +1,45 @@
 from pybricks.hubs import PrimeHub
-from pybricks.parameters import Stop
-from pybricks.tools import wait, run_task
+from pybricks.pupdevices import Motor, ColorSensor, UltrasonicSensor, ForceSensor
+from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
+from pybricks.robotics import DriveBase
+from pybricks.tools import wait, StopWatch , multitask
 import setup as s
 
 async def main():
     try:
-        # Pega a voltagem em milivolts (ex: 7400)
-        voltage_mv = s.hub.battery.voltage()
-        
-        # Converte para volts (ex: 7.4)
-        voltage_v = voltage_mv / 1000
-        
-        # Cria a string para exibir (ex: "7.4V")
-        # :.1f formata para 1 casa decimal
-        texto_bateria = "{:.1f}V".format(voltage_v)
-        
-        print("Bateria: " + texto_bateria)
-        
-        # Mostra no display. O loop permite que fique visível 
-        # até você apertar o botão central para sair.
-        while True:
-            await s.hub.display.text(texto_bateria, on=500, off=100)
-            # O 'await' no display.text já espera a animação, 
-            # mas um pequeno wait extra é bom para estabilidade.
-            await wait(100)
-
+        s.move.settings(straight_speed=200,straight_acceleration=400)
+        s.motor_C.run_angle(1000,1600,Stop.HOLD)
+        await s.move.straight(400,Stop.BRAKE) 
+        await s.movesec(200,1000)
+        await s.motor_C.run_angle(-1000,1600,Stop.HOLD)
+        await wait(500)
+        s.move.straight(-450,Stop.BRAKE) 
+        await wait(250)
+        await s.motor_C.run_angle(1000,1600,Stop.HOLD)
+        while Button.RIGHT not in s.hub.buttons.pressed():
+            await wait(10) 
+        s.move.settings(straight_speed=900,straight_acceleration=400)
+        await s.move.straight(350,Stop.BRAKE) 
     except GeneratorExit:
-        # Isso acontece quando você aperta o botão central no menu
         pass
-    
     finally:
-        # Limpa o display e para tudo ao sair
-        s.hub.display.off()
         s.move.stop()
-        s.motor_A.stop()
         s.motor_C.stop()
         s.motor_D.stop()
+        s.motor_E.stop()
+        s.motor_F.stop()
+
+
+async def andar():
+    await s.move.straight(500,Stop.BRAKE) 
+
+async def abaixar():
+    await s.motor_C.run_angle(1000,1600,Stop.HOLD)
+
+async def voltar():
+    await s.move.straight(-450,Stop.BRAKE) 
+
+async def abaixar2():
+    await wait(250)
+    await s.motor_C.run_angle(1000,1600,Stop.HOLD)
+

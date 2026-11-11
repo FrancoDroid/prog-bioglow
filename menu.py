@@ -3,7 +3,7 @@ from pybricks.pupdevices import Motor, ColorSensor, UltrasonicSensor, ForceSenso
 from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait, StopWatch, hub_menu, run_task, multitask
-import saida1, saida2, saida3, saida4, saida5, saida6, saida7, setup, bateria
+import saida1, saida2, saida3, saida4, saida5, saida6, saida7,saida8, setup,bateria
 
 hub = PrimeHub()
 
@@ -70,8 +70,6 @@ async def menu_principal():
                 saida_para_executar = saida6.main()
             elif programselect == 7:
                 saida_para_executar = saida7.main()
-            elif programselect == 8
-                saida_para_executar = sai
 
             if saida_para_executar:
                 # Executa as duas tarefas e a primeira que acabar cancela também a outra
