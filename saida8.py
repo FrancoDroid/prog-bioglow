@@ -9,7 +9,7 @@ async def main():
     try:
         s.move.settings(straight_speed=900,straight_acceleration=600)
         await s.move.straight(350,Stop.BRAKE) 
-        await s.move.straight(350,Stop.COAST) 
+        await s.move.straight(-350,Stop.COAST) 
     except GeneratorExit:
         pass
     finally:

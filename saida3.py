@@ -11,7 +11,7 @@ async def main():
         await wait(20)
         s.girar_pivo(s.motor_F,-20,v_max=900, acel=400, desacel=500, kp=5, kd=2.5)
         await wait(20)
-        s.andar(-580,v_max=900, v_min=300, acel=800, desacel=700, kp=2.7, kd=6)
+        s.andar(-585,v_max=900, v_min=300, acel=800, desacel=700, kp=2.7, kd=6)
         await wait(20)
     
         s.girar_pivo(s.motor_E,-17,v_max=900, acel=400, desacel=500, kp=5, kd=2.5)

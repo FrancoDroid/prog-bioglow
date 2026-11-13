@@ -10,23 +10,24 @@ async def main():
     
         s.move.settings(straight_speed=800,straight_acceleration=400)
         
-        await s.move.straight(291,Stop.BRAKE)
+        await s.move.straight(290,Stop.BRAKE)
         await s.move.turn(45,Stop.BRAKE)
-        await s.move.straight(480,Stop.BRAKE)
-        await s.motor_F.run_angle(800,375,Stop.BRAKE)
+        await s.move.straight(475,Stop.BRAKE)
+        await s.motor_F.run_angle(800,386,Stop.BRAKE)
         await s.movesec(600,1000)
         s.motor_D.run_angle(600,500,Stop.HOLD,False)
         await s.motor_C.run_time(-1000,1200,Stop.HOLD)
         await wait(150)
         await s.motor_C.run_time(1000,1200,Stop.COAST)
         await wait(150)
-        await s.move.straight(-78,Stop.BRAKE)
+        await s.move.straight(-75,Stop.BRAKE)
         await s.move.turn(-90,Stop.BRAKE)
-        await s.move.straight(-225,Stop.BRAKE)
-        await s.motor_F.run_angle(-500,57,Stop.BRAKE)
+        await s.move.straight(-220,Stop.BRAKE)
+        await s.motor_F.run_angle(-500,50,Stop.BRAKE)
         await s.motor_D.run_angle(-800,450,Stop.HOLD)
         s.move.settings(straight_speed=900,straight_acceleration=1000)
         await s.move.straight(-670,Stop.BRAKE)
+        s.motor_F.run_angle(-800,150)
 
         
         
