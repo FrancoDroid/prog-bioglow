@@ -42,7 +42,7 @@ async def menu_principal():
         #Se pressionou o da direita, vai pra próxima saída
         if Button.RIGHT in pressed:
             programselect = programselect + 1
-            if programselect == 8:
+            if programselect == 9:
                 programselect = 1
             hub.display.char(str(programselect // 1))
 
@@ -50,7 +50,12 @@ async def menu_principal():
         if Button.LEFT in pressed:
             programselect = programselect - 1
             if programselect == 0:
-                programselect = 7
+                programselect = 8
+
+
+
+
+                
             hub.display.char(str(programselect // 1))
 
         # Se pressionou o botão do meio, identifica qual saída foi selecionada
@@ -70,7 +75,8 @@ async def menu_principal():
                 saida_para_executar = saida6.main()
             elif programselect == 7:
                 saida_para_executar = saida7.main()
-
+            elif programselect == 8:
+                saida_para_executar = saida8.main()
             if saida_para_executar:
                 # Executa as duas tarefas e a primeira que acabar cancela também a outra
                 # Assim, se o botão central for apertado, a saída em execução para
@@ -78,7 +84,7 @@ async def menu_principal():
 
             # Avança o seletor para o próximo programa
             programselect = programselect + 1
-            if programselect == 8:
+            if programselect == 9:
                 programselect = 1
             hub.display.char(str(programselect // 1))
 

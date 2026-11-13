@@ -7,12 +7,13 @@ import setup as s
 
 async def main():
     try:
-        s.move.settings(straight_speed=500,straight_acceleration=500)
-        await s.move.straight(-300,Stop.BRAKE)
-        await s.motor_F.run_angle(-400,180,Stop.BRAKE)
-        await s.motor_E.run_angle(-400,160,Stop.BRAKE)
-        await s.movesec(-600,500)
+        s.move.settings(straight_speed=500,straight_acceleration=800)
+        await s.move.straight(-380,Stop.BRAKE)
+        #await s.motor_F.run_angle(-400,180,Stop.BRAKE)
+        #await s.motor_E.run_angle(-400,160,Stop.BRAKE)
+        await s.movesec(-600,300)
         s.motor_D.run_angle(100,100)
+        await wait(20)
         s.move.settings(straight_speed=800,straight_acceleration=500)
         await s.move.straight(450,Stop.BRAKE)
         
