@@ -1,3 +1,4 @@
+
 # acel:
 #   Menor = arrancada mais suave; demora mais para ganhar velocidade.
 #   Maior = arrancada mais rapida; pode balancar a garra ou derrapar.
@@ -122,7 +123,7 @@ VELOCIDADE_GIRO_TOL = 5  # graus/s, criterio inicial
 _gyro_preparado = False
 
 
-def _preparar_gyro():
+async def _preparar_gyro():
     global _gyro_preparado
     if _gyro_preparado:
         return
@@ -132,11 +133,11 @@ def _preparar_gyro():
     while not hub.imu.ready():
         if relogio.time() >= 5000:
             raise RuntimeError("Gyro nao calibrado: deixe o robo parado na mesa.")
-        wait(20)
+        await wait(20)
     _gyro_preparado = True
 
 
-def _mover(alvo_esq, alvo_dir,
+async def _mover(alvo_esq, alvo_dir,
            v_max=None, v_min=None, acel=None, desacel=None,
            kp=None, kd=None, parar=True, segurar=False, timeout=10000):
     """Alvos em graus das rodas. Interfaces e unidades externas preservadas.
@@ -159,7 +160,7 @@ def _mover(alvo_esq, alvo_dir,
             and desacel > 0 and kp > 0 and kd >= 0 and timeout > 0):
         raise ValueError("Parametros invalidos de velocidade, rampa, PD ou timeout.")
 
-    _preparar_gyro()
+    await _preparar_gyro()
     motor_E.reset_angle(0)
     motor_F.reset_angle(0)
     heading_inicial = hub.imu.heading()
@@ -232,7 +233,7 @@ def _mover(alvo_esq, alvo_dir,
                 motor_E.run(v_esq / escala)
             if alvo_dir != 0:
                 motor_F.run(v_dir / escala)
-            wait(DT)
+            await wait(DT)
     except BaseException:
         motor_E.brake()
         motor_F.brake()
@@ -251,7 +252,15 @@ def _mm_para_graus(mm):
     return mm / MM_POR_GRAU
 
 
-def andar(distancia_mm, **kw):
+def _sinal(x):
+    if x > 0:
+        return 1.0
+    if x < 0:
+        return -1.0
+    return 0.0
+
+
+async def andar(distancia_mm, **kw):
     """
     Anda em linha reta.
 
@@ -263,10 +272,10 @@ def andar(distancia_mm, **kw):
               andar(300, v_max=300)   # devagar, pra manobra fina
     """
     graus = _mm_para_graus(distancia_mm)
-    _mover(graus, graus, **kw)
+    await _mover(graus, graus, **kw)
 
 
-def girar_eixo(angulo_graus, **kw):
+async def girar_eixo(angulo_graus, **kw):
     """
     Gira no proprio eixo (as rodas giram em sentidos opostos).
     O centro do robo fica parado.
@@ -280,10 +289,10 @@ def girar_eixo(angulo_graus, **kw):
     # Cada roda percorre o arco de um circulo de raio = metade do entre-eixos
     arco_mm = (ENTRE_EIXOS / 2.0) * math.radians(angulo_graus)
     graus = _mm_para_graus(arco_mm)
-    _mover(graus, -graus, **kw)
+    await _mover(graus, -graus, **kw)
 
 
-def girar_arco(raio_mm, angulo_graus, re=False, **kw):
+async def girar_arco(raio_mm, angulo_graus, re=False, **kw):
     """
     Gira descrevendo um arco de circulo. O raio e medido do centro do
     circulo ate o CENTRO DO ROBO (o meio do eixo das rodas).
@@ -314,10 +323,10 @@ def girar_arco(raio_mm, angulo_graus, re=False, **kw):
     if re:
         mm_esq, mm_dir = -mm_esq, -mm_dir
 
-    _mover(_mm_para_graus(mm_esq), _mm_para_graus(mm_dir), **kw)
+    await _mover(_mm_para_graus(mm_esq), _mm_para_graus(mm_dir), **kw)
 
 
-def girar_pivo(motor_girando, angulo_graus, **kw):
+async def girar_pivo(motor_girando, angulo_graus, **kw):
     """
     Gira pivotando sobre uma roda, mantendo a outra em hold().
 
@@ -344,10 +353,10 @@ def girar_pivo(motor_girando, angulo_graus, **kw):
         raise ValueError(
             "motor_girando deve ser motor_E (esquerda) ou motor_F (direita)")
 
-    _mover(alvo_esq, alvo_dir, **kw)
+    await _mover(alvo_esq, alvo_dir, **kw)
 
 
-def parar(segurar=False):
+async def parar(segurar=False):
     """Para os dois motores de tracao imediatamente."""
     if segurar:
         motor_E.hold()

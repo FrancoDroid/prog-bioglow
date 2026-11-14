@@ -13,7 +13,7 @@ async def main():
         await s.move.turn(45,Stop.BRAKE)
         await wait(10)
         await s.move.straight(357,Stop.BRAKE)
-        s.girar_pivo(s.motor_E,45,v_max=900, acel=700, desacel=800, kp=3.5, kd=2.5)
+        await s.girar_pivo(s.motor_E,45,v_max=900, acel=700, desacel=800, kp=3.5, kd=2.5)
         await s.movesec(300,2500)
         await multitask(fungo(),formiga())
         await multitask(abaixar_braço(),levantar_engrenagem())

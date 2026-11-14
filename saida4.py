@@ -27,7 +27,6 @@ async def main():
         await s.motor_D.run_angle(-800,450,Stop.HOLD)
         s.move.settings(straight_speed=900,straight_acceleration=1000)
         await s.move.straight(-670,Stop.BRAKE)
-        s.motor_F.run_angle(-800,150)
 
         
         
