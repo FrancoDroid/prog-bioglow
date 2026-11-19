@@ -8,11 +8,15 @@ import setup as s
 async def main():
     try:
         s.move.settings(straight_speed=500,straight_acceleration=700)
-        await s.move.straight(818,Stop.BRAKE)
-        await s.motor_C.run_time(950,2500)
+        s.move.straight(840,Stop.BRAKE)
+        await wait(800)
+        await s.motor_C.run_time(950,1100,Stop.HOLD)
+        await s.motor_C.run_time(950,1500)
+        await wait(100)
         s.move.settings(straight_speed=950)
-        await s.move.straight(-755,Stop.BRAKE)
-        await s.motor_E.run_angle(-800,130)
+        await s.move.straight(-735,Stop.BRAKE)
+        s.motor_C.run_time(950,500)
+        await s.motor_E.run_angle(-800,170)
        
 
 

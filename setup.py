@@ -27,8 +27,7 @@ motor_D = Motor(Port.D, Direction.CLOCKWISE, None, True)
 motor_F = Motor(Port.F, Direction.CLOCKWISE, None, True)
 motor_E = Motor(Port.E, Direction.COUNTERCLOCKWISE, None, True)
 #define os sensores de cor
-leftcolorsensor = ColorSensor(Port.A)
-rightcolorsensor = ColorSensor(Port.B)
+
 
 
 move = DriveBase(motor_E,motor_F,62.4,134)
@@ -65,8 +64,8 @@ MM_POR_GRAU = math.pi * DIAMETRO_RODA / 360.0
 
 # --- Velocidades, em graus/segundo da roda ---
 V_MAX = 700.0     # velocidade de cruzeiro em graus/segundo
-V_MIN = 60.0      # velocidade minima. Se for 0, o robo "morre" antes de chegar.
-                  # Se for alta demais, ele derrapa ao parar.
+V_MIN = 60.0       # velocidade minima. Se for 0, o robo "morre" antes de chegar.
+                 # Se for alta demais, ele derrapa ao parar.
 
 # --- Aceleracao, em graus/s^2 ---
 # Valor ALTO  = arranque/parada brusca (rapido, mas derrapa e perde precisao)

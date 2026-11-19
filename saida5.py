@@ -14,7 +14,7 @@ async def main():
         await wait(10)
         await s.move.straight(357,Stop.BRAKE)
         await s.girar_pivo(s.motor_E,45,v_max=900, acel=700, desacel=800, kp=3.5, kd=2.5)
-        await s.movesec(300,2500)
+        await s.movesec(400,2500)
         await multitask(fungo(),formiga())
         await multitask(abaixar_braço(),levantar_engrenagem())
         s.move.settings(straight_speed=900,straight_acceleration=700)
@@ -33,7 +33,7 @@ async def main():
         s.motor_F.stop()
 
 async def formiga():
-    await s.motor_D.run_time(-800,4300,Stop.COAST)
+    await s.motor_D.run_time(-1000,4400,Stop.COAST)
 
 async def fungo():
     await s.motor_C.run_time(1000,4200,Stop.HOLD)

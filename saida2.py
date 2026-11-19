@@ -12,11 +12,9 @@ async def main():
         #await s.motor_F.run_angle(-400,180,Stop.BRAKE)
         #await s.motor_E.run_angle(-400,160,Stop.BRAKE)
         await s.movesec(-600,300)
-        await s.motor_D.run_angle(150,150)
-        s.move.settings(straight_speed=200,straight_acceleration=500)
-        await s.move.straight(100,Stop.BRAKE)
-        s.move.settings(straight_speed=800,straight_acceleration=500)
-        await s.move.straight(350,Stop.BRAKE)
+        await s.motor_D.run_angle(140,120)
+        s.move.settings(straight_speed=600,straight_acceleration=500)
+        await s.move.straight(450,Stop.BRAKE)
     except GeneratorExit:
         pass
     finally:
