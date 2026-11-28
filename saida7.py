@@ -10,7 +10,7 @@ async def main():
         s.move.settings(straight_speed=400,straight_acceleration=400)
         s.motor_C.run_angle(1000,1300,Stop.COAST)
         await s.move.straight(400,Stop.BRAKE) 
-        await s.movesec(200,1000)
+        await s.movesec(600,800)
         await s.motor_C.run_angle(-1000,1300,Stop.HOLD)
         await wait(80)
         s.move.straight(-450,Stop.BRAKE) 

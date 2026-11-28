@@ -3,12 +3,12 @@ from pybricks.pupdevices import Motor, ColorSensor, UltrasonicSensor, ForceSenso
 from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait, StopWatch, hub_menu, run_task, multitask
-import saida1, saida2, saida3, saida4, saida5, saida6, saida7, saida8, saida9, setup,bateria
+import saida1, saida2, saida3, saida4, saida5, saida6, saida7, saida8, saida9, saida10, setup, bateria
 
 hub = PrimeHub()
 
 async def esperar_botao_central():
-    """
+    """ 
     Espera o botão central ser solto (após o clique inicial) 
     e depois espera por um NOVO clique para parar.
     """
@@ -43,7 +43,7 @@ async def menu_principal():
         if Button.RIGHT in pressed:
             programselect = programselect + 1
             if programselect == 10:
-                programselect = 0
+                programselect = 1
             hub.display.char(str(programselect // 1))
 
         #Se pressionou o da esquerda, volta para a saída anterior
@@ -78,7 +78,7 @@ async def menu_principal():
             elif programselect == 8:
                 saida_para_executar = saida8.main()
             elif programselect == 9:
-                saida_para_executar = saida9.main()
+                saida_para_executar = saida10.main()
             if saida_para_executar:
                 # Executa as duas tarefas e a primeira que acabar cancela também a outra
                 # Assim, se o botão central for apertado, a saída em execução para

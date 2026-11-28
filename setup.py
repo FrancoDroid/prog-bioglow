@@ -181,7 +181,10 @@ async def _mover(alvo_esq, alvo_dir,
         while True:
             agora = relogio.time()
             if agora >= timeout:
-                raise RuntimeError("Timeout no movimento com gyro.")
+                # Aborta so este movimento e devolve o controle para a saida.
+                motor_E.brake()
+                motor_F.brake()
+                return
             dt_ms = max(agora - tempo_ant, 1) if agora else DT
             tempo_ant = agora
             angulo = hub.imu.heading() - heading_inicial

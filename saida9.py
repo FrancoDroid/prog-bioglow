@@ -8,12 +8,10 @@ import setup as s
 async def main():
     try:
         s.move.settings(straight_speed=800,straight_acceleration=400,turn_acceleration=300)
-        
-        await s.move.straight(210,Stop.BRAKE)
-        await s.move.turn(-45,Stop.BRAKE)
-        await s.move.straight(800,Stop.BRAKE)
-        await s.move.arc(radius=-600,angle=40,then=Stop.BRAKE)
-
+        await s.move.straight(325,Stop.BRAKE)
+        await s.move.turn(-90,Stop.BRAKE)
+        await s.andar(1450,v_max=800, v_min=400, acel=500, desacel=200, kp=2, kd=5)
+        await s.move.arc(radius=-500,angle=50,then=Stop.BRAKE)
 
 
     except GeneratorExit:
